@@ -1,0 +1,97 @@
+<aside class="qb-login__brand">
+  <qb-logo />
+  <p class="qb-login__tagline">Le suivi de vos ruchers, même sans réseau.</p>
+</aside>
+
+<main class="qb-login__panel">
+  <div class="qb-login__card">
+    @if (step() === 'password') {
+      <h1>Connexion</h1>
+      <p class="qb-login__intro">Accédez à l'espace de suivi de vos sites.</p>
+
+      <form [formGroup]="form" (ngSubmit)="submitPassword()" novalidate>
+        <label class="qb-field">
+          <span>Adresse e-mail</span>
+          <input
+            type="email"
+            formControlName="email"
+            autocomplete="username"
+            [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"
+          />
+          @if (form.controls.email.touched && form.controls.email.invalid) {
+            <small class="qb-field__error">Saisissez une adresse e-mail valide.</small>
+          }
+        </label>
+
+        <label class="qb-field">
+          <span>Mot de passe</span>
+          <span class="qb-field__password">
+            <input
+              [type]="showPassword() ? 'text' : 'password'"
+              formControlName="password"
+              autocomplete="current-password"
+              [attr.aria-invalid]="form.controls.password.touched && form.controls.password.invalid"
+            />
+            <button
+              type="button"
+              class="qb-field__toggle"
+              [attr.aria-pressed]="showPassword()"
+              (click)="showPassword.set(!showPassword())"
+            >
+              <qb-icon
+                [name]="showPassword() ? 'visibility_off' : 'visibility'"
+                [label]="showPassword() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+              />
+            </button>
+          </span>
+          @if (form.controls.password.touched && form.controls.password.invalid) {
+            <small class="qb-field__error">Saisissez votre mot de passe.</small>
+          }
+        </label>
+
+        @if (error(); as message) {
+          <p class="qb-login__error" role="alert">
+            <qb-icon name="error" [size]="20" />{{ message }}
+          </p>
+        }
+
+        <button qb-button type="submit" [disabled]="pending()">
+          {{ pending() ? 'Connexion…' : 'Se connecter' }}
+        </button>
+      </form>
+
+      <p class="qb-login__info qb-caption">
+        <qb-icon name="info" [size]="16" />Après 5 essais incorrects, le compte est bloqué 15
+        minutes.
+      </p>
+    } @else {
+      <h1>Vérification en deux étapes</h1>
+      <p class="qb-login__intro">
+        Saisissez le code à 6 chiffres affiché dans votre application d'authentification.
+      </p>
+
+      <form (ngSubmit)="submitCode()" novalidate>
+        <qb-code-input
+          label="Code de vérification à 6 chiffres"
+          [(value)]="code"
+          [invalid]="!!error()"
+          [disabled]="pending()"
+          (completed)="submitCode($event)"
+        />
+
+        @if (error(); as message) {
+          <p class="qb-login__error" role="alert">
+            <qb-icon name="error" [size]="20" />{{ message }}
+          </p>
+        }
+
+        <button qb-button type="submit" [disabled]="pending() || code().length !== 6">
+          {{ pending() ? 'Vérification…' : 'Vérifier' }}
+        </button>
+        <button qb-button variant="secondary" type="button" (click)="backToPassword()">
+          Retour
+        </button>
+      </form>
+    }
+  </div>
+</main>

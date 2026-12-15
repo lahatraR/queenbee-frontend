@@ -1,0 +1,130 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(320px, 2fr) 3fr;
+  min-height: 100dvh;
+}
+
+.qb-login__brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--qb-space-4);
+  padding: var(--qb-space-8);
+  background: var(--qb-propolis);
+  color: var(--qb-cire);
+
+  qb-logo {
+    font-size: 2rem;
+  }
+}
+
+.qb-login__tagline {
+  margin: 0;
+  font: var(--qb-text-subtitle);
+  color: var(--qb-sable);
+}
+
+.qb-login__panel {
+  display: grid;
+  place-items: center;
+  padding: var(--qb-space-8);
+}
+
+.qb-login__card {
+  width: min(100%, 440px);
+  padding: var(--qb-space-8);
+  border-radius: var(--qb-radius);
+  background: var(--qb-blanc);
+  box-shadow: var(--qb-shadow-card);
+}
+
+.qb-login__intro {
+  margin: var(--qb-space-2) 0 var(--qb-space-6);
+  color: var(--qb-ardoise);
+}
+
+form {
+  display: grid;
+  gap: var(--qb-space-4);
+}
+
+.qb-field {
+  display: grid;
+  gap: var(--qb-space-1);
+  font-weight: 500;
+
+  input {
+    width: 100%;
+    min-height: var(--qb-control-height);
+    padding: 0 var(--qb-space-3);
+    border: 2px solid var(--qb-sable);
+    border-radius: var(--qb-radius);
+    font: var(--qb-text-body);
+    color: var(--qb-propolis);
+    background: var(--qb-blanc);
+
+    &:focus-visible {
+      border-color: var(--qb-miel);
+    }
+
+    &[aria-invalid='true'] {
+      border-color: var(--qb-critique);
+    }
+  }
+}
+
+.qb-field__password {
+  position: relative;
+
+  input {
+    padding-right: var(--qb-control-height);
+  }
+}
+
+.qb-field__toggle {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: var(--qb-control-height);
+  border: 0;
+  background: transparent;
+  color: var(--qb-ardoise);
+  cursor: pointer;
+}
+
+.qb-field__error {
+  font: var(--qb-text-caption);
+  color: var(--qb-critique);
+}
+
+.qb-login__error {
+  display: flex;
+  gap: var(--qb-space-2);
+  margin: 0;
+  padding: var(--qb-space-3);
+  border-radius: var(--qb-radius-sm);
+  background: color-mix(in srgb, var(--qb-critique) 10%, var(--qb-blanc));
+  color: var(--qb-propolis);
+
+  qb-icon {
+    color: var(--qb-critique);
+  }
+}
+
+.qb-login__info {
+  display: flex;
+  align-items: center;
+  gap: var(--qb-space-1);
+  margin: var(--qb-space-6) 0 0;
+}
+
+@media (width < 800px) {
+  :host {
+    grid-template-columns: 1fr;
+  }
+
+  .qb-login__brand {
+    padding: var(--qb-space-6);
+  }
+}

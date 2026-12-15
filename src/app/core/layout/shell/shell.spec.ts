@@ -1,21 +1,25 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { TEST_ROUTES } from '../../../testing/routes';
 import { Role } from '../../auth/role';
 import { SessionStore } from '../../auth/session.store';
 import { NAVIGATION } from '../navigation';
+import { aUser } from '../../../testing/users';
 import { Shell } from './shell';
 
 describe('Shell', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [Shell],
-      providers: [provideRouter([])],
+      providers: [provideRouter(TEST_ROUTES), provideHttpClient(), provideHttpClientTesting()],
     });
   });
 
   async function render(role: Role | null): Promise<HTMLElement> {
     if (role) {
-      TestBed.inject(SessionStore).signIn({ id: '1', prenom: 'Awa', nom: 'Diallo', role });
+      TestBed.inject(SessionStore).open(aUser(role), 'access-token');
     }
     const fixture = TestBed.createComponent(Shell);
     await fixture.whenStable();
@@ -49,10 +53,11 @@ describe('Shell', () => {
     expect(element.textContent).toContain('Non connecté');
   });
 
-  it('signs the user out', async () => {
+  it('signs the user out through the API', async () => {
     const element = await render('GESTIONNAIRE');
 
     element.querySelector<HTMLButtonElement>('.qb-sidebar__logout')?.click();
+    TestBed.inject(HttpTestingController).expectOne('/api/v1/auth/logout').flush(null);
 
     expect(TestBed.inject(SessionStore).user()).toBeNull();
   });

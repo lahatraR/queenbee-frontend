@@ -36,6 +36,13 @@ proxy.conf.mjs           # Redirige /api vers le backend en local
 
 Règles : `features` peut utiliser `core` et `shared`, jamais l'inverse ; un composant de `shared/ui` ne connaît pas l'API.
 
+### Session et sécurité
+
+- Le jeton d'accès reste en mémoire, jamais dans `localStorage`. Le jeton de rafraîchissement est un cookie HttpOnly que le JavaScript ne peut pas lire.
+- Après un rechargement de page, l'application restaure la session grâce à ce cookie avant d'afficher la première page.
+- Un intercepteur ajoute le jeton aux appels `/api` ; sur une réponse 401, il rafraîchit le jeton une seule fois (même si plusieurs appels échouent ensemble) puis rejoue la requête. Si le rafraîchissement échoue, retour à l'écran de connexion.
+- Comptes de démo pour tester : voir le README de `queenbee-backend`.
+
 ## Démarrer en local
 
 Prérequis : Node 24 LTS (voir `.nvmrc`) et le backend lancé sur `http://localhost:8080` (voir le README de `queenbee-backend`).
@@ -56,6 +63,7 @@ En local, le navigateur appelle `/api` sur le port 4200 et le serveur de dévelo
 | `npm run lint` | ESLint puis vérification Prettier (comme la CI) |
 | `npm run format` | Formate le code avec Prettier |
 | `npm test` / `npm run test:ci` | Tests unitaires (Vitest), en continu ou une seule fois |
+| `npm run e2e` | Tests de bout en bout (Playwright, avec Edge) contre le vrai backend : à lancer avec le backend démarré en profil `dev` |
 | `npm run build` | Build de production dans `dist/`, avec budgets de taille |
 | `npm run icons` | Régénère les icônes après ajout d'un nom dans `scripts/generate-icons.mjs` |
 

@@ -1,0 +1,18 @@
+<label class="qb-visually-hidden" for="qb-code-field">{{ label() }}</label>
+<input
+  #field
+  id="qb-code-field"
+  type="text"
+  inputmode="numeric"
+  autocomplete="one-time-code"
+  maxlength="6"
+  [value]="value()"
+  [disabled]="disabled()"
+  [attr.aria-invalid]="invalid()"
+  (input)="onInput($event)"
+/>
+<div class="qb-code__boxes" aria-hidden="true">
+  @for (digit of boxes(); track $index) {
+    <span class="qb-code__box" [class.is-active]="$index === activeIndex()">{{ digit }}</span>
+  }
+</div>

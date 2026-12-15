@@ -17,6 +17,7 @@ const ICONS = [
   'graphic_eq',
   'group',
   'hive',
+  'info',
   'home',
   'inventory_2',
   'location_on',
@@ -29,6 +30,7 @@ const ICONS = [
   'thermostat',
   'tune',
   'visibility',
+  'visibility_off',
   'warning',
   'water_drop',
 ];

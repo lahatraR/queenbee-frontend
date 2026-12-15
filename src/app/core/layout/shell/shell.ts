@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { ROLE_LABELS } from '../../auth/role';
+import { AuthService } from '../../auth/auth.service';
 import { SessionStore } from '../../auth/session.store';
 import { NAVIGATION } from '../navigation';
 import { Icon } from '../../../shared/ui/icon/icon';
@@ -15,6 +16,8 @@ import { Logo } from '../../../shared/ui/logo/logo';
 })
 export class Shell {
   private readonly session = inject(SessionStore);
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
 
   protected readonly user = this.session.user;
   protected readonly navItems = computed(() => {
@@ -27,6 +30,6 @@ export class Shell {
   });
 
   protected signOut(): void {
-    this.session.signOut();
+    this.auth.logout().subscribe(() => void this.router.navigate(['/connexion']));
   }
 }
