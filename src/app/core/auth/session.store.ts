@@ -1,29 +1,30 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { Role } from './role';
+import { UserSummary } from './auth.models';
 
-export interface SessionUser {
-  id: string;
-  prenom: string;
-  nom: string;
-  role: Role;
+interface Session {
+  user: UserSummary;
+  accessToken: string;
 }
 
 /**
- * Holds the signed-in user in memory. The login card fills it after
- * /auth/login and /auth/mfa/verifier; nothing is kept in localStorage.
+ * Signed-in user and access token, kept in memory only: nothing goes to
+ * localStorage. After a page reload, AuthService restores the session
+ * from the HttpOnly refresh cookie.
  */
 @Injectable({ providedIn: 'root' })
 export class SessionStore {
-  private readonly current = signal<SessionUser | null>(null);
+  private readonly current = signal<Session | null>(null);
 
-  readonly user = this.current.asReadonly();
-  readonly role = computed(() => this.current()?.role ?? null);
+  readonly user = computed(() => this.current()?.user ?? null);
+  readonly role = computed(() => this.current()?.user.role ?? null);
+  readonly accessToken = computed(() => this.current()?.accessToken ?? null);
+  readonly isSignedIn = computed(() => this.current() !== null);
 
-  signIn(user: SessionUser): void {
-    this.current.set(user);
+  open(user: UserSummary, accessToken: string): void {
+    this.current.set({ user, accessToken });
   }
 
-  signOut(): void {
+  close(): void {
     this.current.set(null);
   }
 }
