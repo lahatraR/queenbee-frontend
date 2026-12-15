@@ -7,6 +7,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 ## [Unreleased]
 
 ### Added
+- Écran « Mon profil » ouvert depuis le nom dans le menu : informations personnelles modifiables, vérification en deux étapes, changement du mot de passe, sites de rattachement et historique d'activité.
 - Pages protégées par rôle : accueil selon le rôle, pages « Accès refusé » et « Page introuvable », message quand l'API refuse une action.
 - Écran de connexion en deux étapes (mot de passe puis code MFA), messages pour compte bloqué ou désactivé, redirection des apiculteurs vers l'application mobile.
 - Session en mémoire, restauration par cookie HttpOnly, intercepteur avec rafraîchissement du jeton, pages protégées et déconnexion.
