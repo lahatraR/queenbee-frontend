@@ -1,0 +1,41 @@
+:host {
+  position: relative;
+  display: block;
+}
+
+// The real input covers the boxes, invisible but clickable and focusable.
+input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  border: 0;
+  opacity: 0;
+  font-size: 16px; // avoids zoom on mobile browsers
+  cursor: text;
+}
+
+.qb-code__boxes {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--qb-space-2);
+}
+
+.qb-code__box {
+  display: grid;
+  place-items: center;
+  height: 56px;
+  border: 2px solid var(--qb-sable);
+  border-radius: var(--qb-radius);
+  background: var(--qb-blanc);
+  font: 600 1.5rem/1 var(--qb-font-mono);
+}
+
+input:focus-visible + .qb-code__boxes .qb-code__box.is-active {
+  border-color: var(--qb-miel);
+  box-shadow: var(--qb-focus-ring);
+}
+
+:host(.is-invalid) .qb-code__box {
+  border-color: var(--qb-critique);
+}
