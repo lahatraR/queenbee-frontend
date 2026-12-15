@@ -1,0 +1,22 @@
+:host {
+  display: block;
+  padding: var(--qb-space-4) var(--qb-space-6);
+  border-radius: var(--qb-radius);
+  background: var(--qb-blanc);
+  box-shadow: var(--qb-shadow-card);
+}
+
+.qb-kpi__header {
+  display: flex;
+  justify-content: space-between;
+  color: var(--qb-ardoise);
+}
+
+.qb-kpi__value {
+  margin: var(--qb-space-2) 0 0;
+  font: 700 1.75rem/1.2 var(--qb-font);
+}
+
+p.qb-caption {
+  margin: var(--qb-space-1) 0 0;
+}

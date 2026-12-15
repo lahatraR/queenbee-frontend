@@ -30,3 +30,11 @@ coverage/
 out-tsc/
 npm-debug.log*
 .npm/
+/tmp
+.sass-cache/
+__screenshots__/
+test-results/
+playwright-report/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
