@@ -14,31 +14,50 @@ Fait partie de la plateforme **QueenBee**, qui aide les coopératives apicoles d
 
 ## Stack
 
-- Angular, TypeScript
-- Leaflet / OpenStreetMap pour la carte
-- Client d'API généré depuis le contrat OpenAPI de `queenbee-backend`
+- Angular 22 (composants standalone, signals, sans zone.js), TypeScript strict
+- SCSS avec les jetons de la charte graphique (`src/styles/_tokens.scss`)
+- Polices Poppins et JetBrains Mono hébergées avec l'application, icônes Material Symbols Rounded en SVG
+- Vitest pour les tests unitaires, ESLint et Prettier pour la qualité
+- À venir : Leaflet / OpenStreetMap pour la carte, client d'API généré depuis le contrat OpenAPI de `queenbee-backend`
 
 ## Structure
 
 ```
-queenbee-frontend/
-├── src/                 # Code Angular (créé par QB-009)
-├── docs/
-│   └── adr/             # Choix techniques propres au web
-└── .github/workflows/   # CI, sécurité, conventions de PR, release
+src/
+├── app/
+│   ├── core/            # Chargé une fois : session, layout (menu par rôle), intercepteurs
+│   ├── shared/ui/       # Design system : bouton, badge de statut, carte KPI, icône, logo
+│   └── features/        # Un dossier par écran métier, chargé à la demande (lazy)
+├── styles/              # Jetons de la charte et styles de base
+└── styles.scss
+scripts/                 # Outils (génération des icônes)
+proxy.conf.mjs           # Redirige /api vers le backend en local
 ```
+
+Règles : `features` peut utiliser `core` et `shared`, jamais l'inverse ; un composant de `shared/ui` ne connaît pas l'API.
 
 ## Démarrer en local
 
-> À compléter par la carte QB-009. L'objectif : cloner, puis lancer le projet en une ou deux commandes.
+Prérequis : Node 24 LTS (voir `.nvmrc`) et le backend lancé sur `http://localhost:8080` (voir le README de `queenbee-backend`).
 
 ```bash
 git clone https://github.com/lahatraR/queenbee-frontend.git
 cd queenbee-frontend
 git switch develop
 npm ci
-npm start
+npm start            # http://localhost:4200
 ```
+
+En local, le navigateur appelle `/api` sur le port 4200 et le serveur de développement transmet au backend : même origine, donc le cookie de rafraîchissement fonctionne sans CORS. Pour viser un autre backend : `API_URL=http://autre-hote:8080 npm start`.
+
+| Commande | Rôle |
+|---|---|
+| `npm start` | Serveur de développement avec rechargement |
+| `npm run lint` | ESLint puis vérification Prettier (comme la CI) |
+| `npm run format` | Formate le code avec Prettier |
+| `npm test` / `npm run test:ci` | Tests unitaires (Vitest), en continu ou une seule fois |
+| `npm run build` | Build de production dans `dist/`, avec budgets de taille |
+| `npm run icons` | Régénère les icônes après ajout d'un nom dans `scripts/generate-icons.mjs` |
 
 ## Branches et environnements
 
