@@ -7,6 +7,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) · Versionnage
 ## [Unreleased]
 
 ### Added
+- Pages protégées par rôle : accueil selon le rôle, pages « Accès refusé » et « Page introuvable », message quand l'API refuse une action.
 - Écran de connexion en deux étapes (mot de passe puis code MFA), messages pour compte bloqué ou désactivé, redirection des apiculteurs vers l'application mobile.
 - Session en mémoire, restauration par cookie HttpOnly, intercepteur avec rafraîchissement du jeton, pages protégées et déconnexion.
 - Tests de bout en bout Playwright (`npm run e2e`).
