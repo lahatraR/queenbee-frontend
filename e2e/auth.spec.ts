@@ -1,21 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { totp } from './totp';
-
-// Demo accounts loaded by the backend dev profile (see queenbee-backend README).
-const PASSWORD = 'QueenBee2026!';
-// Public dev-only secret, also printed in the backend README.
-const DEV_TOTP_SECRET = 'BAOAAXBI7B2RTI7SAEYQ35IJCKUR6JRN'; // gitleaks:allow
+import { PASSWORD, signIn } from './login';
 
 test('a coordinator signs in with MFA, survives a reload and signs out', async ({ page }) => {
   await page.goto('/ruches');
   await expect(page).toHaveURL(/\/connexion\?returnUrl=%2Fruches/);
 
-  await page.getByLabel('Adresse e-mail').fill('moussa.sane@example.org');
-  await page.getByLabel('Mot de passe', { exact: true }).fill(PASSWORD);
-  await page.getByRole('button', { name: 'Se connecter' }).click();
-
-  await expect(page.getByRole('heading', { name: 'Vérification en deux étapes' })).toBeVisible();
-  await page.getByLabel('Code de vérification à 6 chiffres').fill(totp(DEV_TOTP_SECRET));
+  await signIn(page, 'moussa.sane@example.org');
 
   // Back on the page asked for at first, with the coordinator menu.
   await expect(page).toHaveURL(/\/ruches$/);
