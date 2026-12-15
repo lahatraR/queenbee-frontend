@@ -48,56 +48,6 @@ form {
   gap: var(--qb-space-4);
 }
 
-.qb-field {
-  display: grid;
-  gap: var(--qb-space-1);
-  font-weight: 500;
-
-  input {
-    width: 100%;
-    min-height: var(--qb-control-height);
-    padding: 0 var(--qb-space-3);
-    border: 2px solid var(--qb-sable);
-    border-radius: var(--qb-radius);
-    font: var(--qb-text-body);
-    color: var(--qb-propolis);
-    background: var(--qb-blanc);
-
-    &:focus-visible {
-      border-color: var(--qb-miel);
-    }
-
-    &[aria-invalid='true'] {
-      border-color: var(--qb-critique);
-    }
-  }
-}
-
-.qb-field__password {
-  position: relative;
-
-  input {
-    padding-right: var(--qb-control-height);
-  }
-}
-
-.qb-field__toggle {
-  position: absolute;
-  inset: 0 0 0 auto;
-  display: grid;
-  place-items: center;
-  width: var(--qb-control-height);
-  border: 0;
-  background: transparent;
-  color: var(--qb-ardoise);
-  cursor: pointer;
-}
-
-.qb-field__error {
-  font: var(--qb-text-caption);
-  color: var(--qb-critique);
-}
-
 .qb-login__error {
   display: flex;
   gap: var(--qb-space-2);
@@ -110,6 +60,10 @@ form {
   qb-icon {
     color: var(--qb-critique);
   }
+}
+
+.qb-login__reason {
+  margin-bottom: var(--qb-space-4);
 }
 
 .qb-login__info {

@@ -24,5 +24,13 @@ export function loginErrorMessage(error: ApiError, step: 'password' | 'code'): s
   return 'La connexion a échoué. Réessayez.';
 }
 
+/** Why the user was signed out, from the ?raison= query parameter. */
+export const SIGN_OUT_REASONS: Readonly<Record<string, string>> = {
+  'mot-de-passe-modifie':
+    'Mot de passe modifié. Connectez-vous avec votre nouveau mot de passe : vos autres sessions ont été fermées.',
+  'compte-bloque':
+    'Compte bloqué après 5 essais incorrects : vous avez été déconnecté. Réessayez dans 15 minutes.',
+};
+
 export const MOBILE_ONLY_MESSAGE =
   "L'espace web est réservé aux coordinateurs, gestionnaires et administrateurs. Utilisez l'application mobile QueenBee.";
