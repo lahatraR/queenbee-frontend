@@ -89,3 +89,32 @@ nav a {
   min-width: 0;
   padding: var(--qb-space-8);
 }
+
+.qb-notice {
+  display: flex;
+  align-items: center;
+  gap: var(--qb-space-3);
+  margin-bottom: var(--qb-space-6);
+  padding: var(--qb-space-3) var(--qb-space-4);
+  border-radius: var(--qb-radius);
+  background: color-mix(in srgb, var(--qb-critique) 10%, var(--qb-blanc));
+
+  > qb-icon {
+    color: var(--qb-critique);
+  }
+
+  p {
+    flex: 1;
+    margin: 0;
+  }
+
+  button {
+    display: inline-flex;
+    padding: var(--qb-space-1);
+    border: 0;
+    border-radius: var(--qb-radius-sm);
+    background: transparent;
+    color: var(--qb-propolis);
+    cursor: pointer;
+  }
+}

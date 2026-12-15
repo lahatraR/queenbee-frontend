@@ -1,8 +1,11 @@
 import { Component, computed, inject } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs';
 import { ROLE_LABELS } from '../../auth/role';
 import { AuthService } from '../../auth/auth.service';
 import { SessionStore } from '../../auth/session.store';
+import { NoticeStore } from '../../notices/notice.store';
 import { NAVIGATION } from '../navigation';
 import { Icon } from '../../../shared/ui/icon/icon';
 import { Logo } from '../../../shared/ui/logo/logo';
@@ -18,6 +21,7 @@ export class Shell {
   private readonly session = inject(SessionStore);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  protected readonly notices = inject(NoticeStore);
 
   protected readonly user = this.session.user;
   protected readonly navItems = computed(() => {
@@ -28,6 +32,16 @@ export class Shell {
     const role = this.session.role();
     return role ? ROLE_LABELS[role] : null;
   });
+
+  constructor() {
+    // A message belongs to the page that caused it: clear it when the user moves on.
+    this.router.events
+      .pipe(
+        filter((event) => event instanceof NavigationEnd),
+        takeUntilDestroyed(),
+      )
+      .subscribe(() => this.notices.dismiss());
+  }
 
   protected signOut(): void {
     this.auth.logout().subscribe(() => void this.router.navigate(['/connexion']));
