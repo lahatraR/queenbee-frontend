@@ -30,5 +30,14 @@
 </aside>
 
 <main class="qb-content">
+  @if (notices.message(); as message) {
+    <div class="qb-notice" role="alert">
+      <qb-icon name="block" [size]="20" />
+      <p>{{ message }}</p>
+      <button type="button" (click)="notices.dismiss()">
+        <qb-icon name="close" [size]="20" label="Fermer le message" />
+      </button>
+    </div>
+  }
   <router-outlet />
 </main>

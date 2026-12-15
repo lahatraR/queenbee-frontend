@@ -36,6 +36,13 @@ proxy.conf.mjs           # Redirige /api vers le backend en local
 
 Règles : `features` peut utiliser `core` et `shared`, jamais l'inverse ; un composant de `shared/ui` ne connaît pas l'API.
 
+### Droits d'accès par rôle
+
+- Le menu de chaque rôle, dans `src/app/core/layout/navigation.ts`, est la seule liste des droits : un rôle peut ouvrir une page (et ses sous-pages) si elle est dans son menu. Ajouter un écran = l'ajouter au menu du ou des rôles concernés et déclarer sa route dans `app.routes.ts` ; un test vérifie que les deux restent alignés.
+- `/` ouvre la première page du menu du rôle. Une page hors du rôle affiche « Accès refusé », une adresse inconnue « Page introuvable ».
+- Si l'API refuse une action (403), un message s'affiche en haut de la page.
+- Ces règles servent au confort de navigation : la vraie protection des données reste celle du backend.
+
 ### Session et sécurité
 
 - Le jeton d'accès reste en mémoire, jamais dans `localStorage`. Le jeton de rafraîchissement est un cookie HttpOnly que le JavaScript ne peut pas lire.

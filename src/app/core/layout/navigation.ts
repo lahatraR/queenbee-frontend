@@ -33,3 +33,17 @@ export const NAVIGATION: Record<Role, readonly NavItem[]> = {
     { label: 'Alertes sécurité', icon: 'shield', path: '/admin/alertes-securite' },
   ],
 };
+
+/** First page of the role's menu, opened at "/"; null for roles without web access. */
+export function homePathFor(role: Role): string | null {
+  return NAVIGATION[role][0]?.path ?? null;
+}
+
+/**
+ * A role may open a page when it is in its menu, sub-pages included
+ * (/ruches/42 follows /ruches). The menu is the only list of access rights.
+ */
+export function canOpen(role: Role, url: string): boolean {
+  const path = url.split(/[?#]/)[0];
+  return NAVIGATION[role].some((item) => path === item.path || path.startsWith(`${item.path}/`));
+}

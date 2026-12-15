@@ -1,10 +1,11 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { Router, provideRouter } from '@angular/router';
 import { TEST_ROUTES } from '../../../testing/routes';
 import { Role } from '../../auth/role';
 import { SessionStore } from '../../auth/session.store';
+import { NoticeStore } from '../../notices/notice.store';
 import { NAVIGATION } from '../navigation';
 import { aUser } from '../../../testing/users';
 import { Shell } from './shell';
@@ -60,5 +61,28 @@ describe('Shell', () => {
     TestBed.inject(HttpTestingController).expectOne('/api/v1/auth/logout').flush(null);
 
     expect(TestBed.inject(SessionStore).user()).toBeNull();
+  });
+
+  it('shows an API refusal until the user closes it', async () => {
+    const element = await render('COORDINATEUR');
+    const notices = TestBed.inject(NoticeStore);
+
+    notices.show("Vous n'avez pas les droits pour cette action.");
+    TestBed.tick();
+    expect(element.querySelector('[role=alert]')?.textContent).toContain('pas les droits');
+
+    element.querySelector<HTMLButtonElement>('.qb-notice button')?.click();
+    TestBed.tick();
+    expect(element.querySelector('.qb-notice')).toBeNull();
+  });
+
+  it('clears the message when the user changes page', async () => {
+    await render('COORDINATEUR');
+    const notices = TestBed.inject(NoticeStore);
+    notices.show("Vous n'avez pas les droits pour cette action.");
+
+    await TestBed.inject(Router).navigateByUrl('/ailleurs');
+
+    expect(notices.message()).toBeNull();
   });
 });

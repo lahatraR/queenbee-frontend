@@ -7,9 +7,12 @@ import { dirname, join } from 'node:path';
 
 const ICONS = [
   'analytics',
+  'block',
   'calendar_month',
   'check_circle',
+  'close',
   'cloud_off',
+  'construction',
   'dashboard',
   'description',
   'dns',
@@ -25,6 +28,7 @@ const ICONS = [
   'notifications',
   'qr_code',
   'scale',
+  'search_off',
   'shield',
   'sync',
   'thermostat',

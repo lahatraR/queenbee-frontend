@@ -1,8 +1,28 @@
 import { Routes } from '@angular/router';
-import { authGuard, guestGuard } from './core/auth/auth.guards';
+import { authGuard, guestGuard, redirectToHome, roleGuard } from './core/auth/auth.guards';
 import { Shell } from './core/layout/shell/shell';
 
-// Feature screens are lazy-loaded: each one only downloads when visited.
+const statusPage = () => import('./features/status-page/status-page').then((m) => m.StatusPage);
+
+/**
+ * A business screen. Who may open it is decided by the menus in
+ * core/layout/navigation.ts; until its card is built, it says "Bientôt disponible".
+ */
+function page(path: string, title: string): Routes[number] {
+  return {
+    path,
+    title: `${title} · QueenBee`,
+    canActivate: [roleGuard],
+    loadComponent: statusPage,
+    data: {
+      heading: 'Bientôt disponible',
+      message: `L'écran « ${title} » arrive dans une prochaine version de QueenBee.`,
+      icon: 'construction',
+    },
+  };
+}
+
+// Screens are lazy-loaded: each one only downloads when visited.
 export const routes: Routes = [
   {
     path: 'connexion',
@@ -15,15 +35,39 @@ export const routes: Routes = [
     component: Shell,
     canActivate: [authGuard],
     children: [
+      { path: '', pathMatch: 'full', redirectTo: redirectToHome },
+      page('mon-site', 'Mon site'),
+      page('tableau-de-bord', 'Tableau de bord'),
+      page('ruches', 'Ruches'),
+      page('visites', 'Visites'),
+      page('recoltes', 'Récoltes à valider'),
+      page('alertes', 'Alertes'),
+      page('analytics', 'Analytics'),
+      page('rapports', 'Rapports bailleurs'),
+      page('admin/utilisateurs', 'Utilisateurs'),
+      page('admin/seuils', "Seuils d'alerte"),
+      page('admin/infrastructure', 'Infrastructure & audit'),
+      page('admin/alertes-securite', 'Alertes sécurité'),
       {
-        path: '',
-        title: 'Accueil · QueenBee',
-        loadComponent: () => import('./features/home/home').then((m) => m.Home),
+        path: 'acces-refuse',
+        title: 'Accès refusé · QueenBee',
+        loadComponent: statusPage,
+        data: {
+          heading: 'Accès refusé',
+          message:
+            "Cette page n'est pas disponible pour votre rôle. Utilisez le menu pour accéder à vos écrans.",
+          icon: 'block',
+        },
       },
       {
         path: '**',
-        title: 'Bientôt disponible · QueenBee',
-        loadComponent: () => import('./features/coming-soon/coming-soon').then((m) => m.ComingSoon),
+        title: 'Page introuvable · QueenBee',
+        loadComponent: statusPage,
+        data: {
+          heading: 'Page introuvable',
+          message: "Cette adresse n'existe pas. Vérifiez le lien ou revenez à l'accueil.",
+          icon: 'search_off',
+        },
       },
     ],
   },
