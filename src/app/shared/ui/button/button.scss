@@ -1,0 +1,45 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--qb-space-2);
+  min-height: var(--qb-control-height);
+  padding: 0 var(--qb-space-6);
+  border: 2px solid transparent;
+  border-radius: var(--qb-radius);
+  font: 600 0.9375rem/1 var(--qb-font);
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 120ms ease-out;
+
+  &:hover:not(:disabled) {
+    filter: brightness(0.95);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+// Golden rule: Miel always carries Propolis text, never white.
+:host(.qb-button--primary) {
+  background: var(--qb-miel);
+  color: var(--qb-propolis);
+}
+
+:host(.qb-button--secondary) {
+  background: transparent;
+  border-color: var(--qb-propolis);
+  color: var(--qb-propolis);
+}
+
+:host(.qb-button--danger) {
+  background: var(--qb-critique);
+  color: var(--qb-blanc);
+}
+
+:host(.qb-button--confirm) {
+  background: var(--qb-canopee);
+  color: var(--qb-blanc);
+}

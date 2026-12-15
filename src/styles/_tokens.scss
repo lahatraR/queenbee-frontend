@@ -1,0 +1,43 @@
+// Design tokens from the QueenBee brand guide (charte graphique).
+// Components read these CSS variables, never raw hex values.
+:root {
+  // Brand colours
+  --qb-miel: #f5a300;
+  --qb-miel-clair: #ffc94a;
+  --qb-propolis: #2b1d0e;
+  --qb-canopee: #1f5c45;
+  --qb-cire: #fff8e7;
+  --qb-sable: #efe6d2;
+  --qb-ardoise: #6b6258;
+  --qb-blanc: #ffffff;
+
+  // Status colours: always paired with an icon and a label
+  --qb-ok: #2e9e5b;
+  --qb-moyen: #e08a00;
+  --qb-eleve: #e4572e;
+  --qb-critique: #b3261e;
+  --qb-off: #8a8178;
+  --qb-info: #2f6fb0;
+
+  // Typography
+  --qb-font: 'Poppins', system-ui, sans-serif;
+  --qb-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --qb-text-title: 700 1.75rem/1.25 var(--qb-font); // 28px
+  --qb-text-subtitle: 500 1.25rem/1.4 var(--qb-font); // 20px
+  --qb-text-body: 400 0.9375rem/1.5 var(--qb-font); // 15px
+  --qb-text-caption: 400 0.75rem/1.4 var(--qb-font); // 12px
+  --qb-text-mono: 400 0.8125rem/1.4 var(--qb-font-mono); // 13px
+
+  // Shape and spacing
+  --qb-radius: 12px;
+  --qb-radius-sm: 8px;
+  --qb-space-1: 0.25rem;
+  --qb-space-2: 0.5rem;
+  --qb-space-3: 0.75rem;
+  --qb-space-4: 1rem;
+  --qb-space-6: 1.5rem;
+  --qb-space-8: 2rem;
+  --qb-control-height: 48px;
+  --qb-shadow-card: 0 1px 3px rgb(43 29 14 / 8%);
+  --qb-focus-ring: 0 0 0 3px var(--qb-miel-clair);
+}

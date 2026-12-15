@@ -1,0 +1,34 @@
+<aside class="qb-sidebar">
+  <qb-logo class="qb-sidebar__logo" />
+
+  <nav aria-label="Navigation principale">
+    <ul>
+      @for (item of navItems(); track item.path) {
+        <li>
+          <a [routerLink]="item.path" routerLinkActive="is-active" ariaCurrentWhenActive="page">
+            <qb-icon [name]="item.icon" [size]="22" />
+            {{ item.label }}
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+
+  <div class="qb-sidebar__user">
+    @if (user(); as current) {
+      <div>
+        <p class="qb-sidebar__name">{{ current.prenom }} {{ current.nom }}</p>
+        <p class="qb-caption">{{ roleLabel() }}</p>
+      </div>
+      <button type="button" class="qb-sidebar__logout" (click)="signOut()">
+        <qb-icon name="logout" label="Se déconnecter" />
+      </button>
+    } @else {
+      <p class="qb-caption">Non connecté</p>
+    }
+  </div>
+</aside>
+
+<main class="qb-content">
+  <router-outlet />
+</main>

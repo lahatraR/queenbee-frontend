@@ -1,0 +1,91 @@
+:host {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  min-height: 100dvh;
+}
+
+.qb-sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: var(--qb-space-6) var(--qb-space-4);
+  background: var(--qb-propolis);
+  color: var(--qb-cire);
+}
+
+.qb-sidebar__logo {
+  padding: 0 var(--qb-space-2) var(--qb-space-8);
+}
+
+nav {
+  flex: 1;
+}
+
+ul {
+  display: grid;
+  gap: var(--qb-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  gap: var(--qb-space-3);
+  min-height: var(--qb-control-height);
+  padding: 0 var(--qb-space-3);
+  border-radius: var(--qb-radius);
+  text-decoration: none;
+  color: var(--qb-sable);
+
+  &:hover {
+    background: rgb(255 248 231 / 8%);
+  }
+
+  // Golden rule: Miel carries Propolis text.
+  &.is-active {
+    background: var(--qb-miel);
+    color: var(--qb-propolis);
+    font-weight: 600;
+  }
+}
+
+.qb-sidebar__user {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--qb-space-2);
+  padding: var(--qb-space-3);
+  border-radius: var(--qb-radius);
+  background: rgb(255 248 231 / 8%);
+
+  p {
+    margin: 0;
+  }
+
+  .qb-caption {
+    color: var(--qb-sable);
+  }
+}
+
+.qb-sidebar__name {
+  font-weight: 600;
+}
+
+.qb-sidebar__logout {
+  display: inline-flex;
+  padding: var(--qb-space-2);
+  border: 0;
+  border-radius: var(--qb-radius-sm);
+  background: transparent;
+  color: var(--qb-sable);
+  cursor: pointer;
+}
+
+.qb-content {
+  min-width: 0;
+  padding: var(--qb-space-8);
+}

@@ -1,0 +1,33 @@
+:host {
+  --qb-status-color: var(--qb-off);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--qb-space-1);
+  padding: 2px var(--qb-space-2);
+  border-radius: 999px;
+  font: 600 0.75rem/1.5 var(--qb-font);
+  // Text stays Propolis for contrast; the icon carries the status colour.
+  color: var(--qb-propolis);
+  background: color-mix(in srgb, var(--qb-status-color) 16%, var(--qb-blanc));
+
+  qb-icon {
+    color: var(--qb-status-color);
+  }
+}
+
+:host(.qb-status--saine) {
+  --qb-status-color: var(--qb-ok);
+}
+
+:host(.qb-status--a-surveiller) {
+  --qb-status-color: var(--qb-moyen);
+}
+
+:host(.qb-status--risque-eleve) {
+  --qb-status-color: var(--qb-eleve);
+}
+
+:host(.qb-status--critique) {
+  --qb-status-color: var(--qb-critique);
+}
