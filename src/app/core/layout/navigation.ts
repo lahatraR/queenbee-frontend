@@ -34,6 +34,10 @@ export const NAVIGATION: Record<Role, readonly NavItem[]> = {
   ],
 };
 
+/** Pages outside the menus that every role with web access may open. */
+export const PROFILE_PATH = '/profil';
+export const COMMON_PATHS: readonly string[] = [PROFILE_PATH];
+
 /** First page of the role's menu, opened at "/"; null for roles without web access. */
 export function homePathFor(role: Role): string | null {
   return NAVIGATION[role][0]?.path ?? null;
@@ -41,9 +45,14 @@ export function homePathFor(role: Role): string | null {
 
 /**
  * A role may open a page when it is in its menu, sub-pages included
- * (/ruches/42 follows /ruches). The menu is the only list of access rights.
+ * (/ruches/42 follows /ruches). The menu is the only list of access rights,
+ * plus the common pages (profile) for roles that use the web app at all.
  */
 export function canOpen(role: Role, url: string): boolean {
   const path = url.split(/[?#]/)[0];
-  return NAVIGATION[role].some((item) => path === item.path || path.startsWith(`${item.path}/`));
+  const menu = NAVIGATION[role];
+  if (menu.length > 0 && COMMON_PATHS.includes(path)) {
+    return true;
+  }
+  return menu.some((item) => path === item.path || path.startsWith(`${item.path}/`));
 }

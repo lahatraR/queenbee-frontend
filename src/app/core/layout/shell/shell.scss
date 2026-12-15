@@ -71,8 +71,26 @@ nav a {
   }
 }
 
+// The name and role open the profile page.
+.qb-sidebar__profile {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  padding: var(--qb-space-1) var(--qb-space-2);
+  border-radius: var(--qb-radius-sm);
+  text-decoration: none;
+
+  &:hover,
+  &.is-active {
+    background: rgb(255 248 231 / 10%);
+  }
+}
+
 .qb-sidebar__name {
+  overflow: hidden;
   font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .qb-sidebar__logout {

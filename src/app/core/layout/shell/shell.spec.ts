@@ -47,6 +47,24 @@ describe('Shell', () => {
     expect(element.querySelector('.qb-sidebar__user')?.textContent).toContain('Coordinateur');
   });
 
+  it('opens the profile from the user name', async () => {
+    const element = await render('ADMINISTRATEUR');
+
+    const link = element.querySelector<HTMLAnchorElement>('.qb-sidebar__profile');
+    expect(link?.getAttribute('href')).toBe('/profil');
+    expect(link?.textContent).toContain('Mon profil');
+    expect(link?.textContent).toContain('Awa Diallo');
+  });
+
+  it('shows the new name as soon as the profile is saved', async () => {
+    const element = await render('COORDINATEUR');
+
+    TestBed.inject(SessionStore).updateUser({ prenom: 'Awa-Marie' });
+    TestBed.tick();
+
+    expect(element.querySelector('.qb-sidebar__name')?.textContent).toContain('Awa-Marie Diallo');
+  });
+
   it('shows no menu when nobody is signed in', async () => {
     const element = await render(null);
 

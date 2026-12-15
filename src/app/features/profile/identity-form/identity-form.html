@@ -1,0 +1,63 @@
+<form class="qb-form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="qb-form__row">
+    <label class="qb-field">
+      <span>Prénom</span>
+      <input
+        formControlName="prenom"
+        autocomplete="given-name"
+        [attr.aria-invalid]="form.controls.prenom.touched && form.controls.prenom.invalid"
+      />
+      @if (form.controls.prenom.touched && form.controls.prenom.invalid) {
+        <small class="qb-field__error">Saisissez votre prénom (100 caractères maximum).</small>
+      }
+    </label>
+
+    <label class="qb-field">
+      <span>Nom</span>
+      <input
+        formControlName="nom"
+        autocomplete="family-name"
+        [attr.aria-invalid]="form.controls.nom.touched && form.controls.nom.invalid"
+      />
+      @if (form.controls.nom.touched && form.controls.nom.invalid) {
+        <small class="qb-field__error">Saisissez votre nom (100 caractères maximum).</small>
+      }
+    </label>
+  </div>
+
+  <label class="qb-field">
+    <span>Téléphone <span class="qb-caption">(facultatif)</span></span>
+    <input
+      type="tel"
+      formControlName="telephone"
+      autocomplete="tel"
+      placeholder="+221 77 000 00 00"
+      [attr.aria-invalid]="form.controls.telephone.touched && form.controls.telephone.invalid"
+    />
+    @if (form.controls.telephone.touched && form.controls.telephone.invalid) {
+      <small class="qb-field__error">
+        Numéro invalide : chiffres, espaces et « + » uniquement (6 à 30 caractères).
+      </small>
+    }
+  </label>
+
+  @switch (result()) {
+    @case ('saved') {
+      <p class="qb-alert qb-alert--success" role="status">
+        <qb-icon name="check_circle" [size]="20" />Vos informations ont été enregistrées.
+      </p>
+    }
+    @case ('failed') {
+      <p class="qb-alert qb-alert--error" role="alert">
+        <qb-icon name="error" [size]="20" />L'enregistrement a échoué. Vérifiez votre connexion puis
+        réessayez.
+      </p>
+    }
+  }
+
+  <div class="qb-form__actions">
+    <button qb-button type="submit" [disabled]="pending() || form.pristine">
+      {{ pending() ? 'Enregistrement…' : 'Enregistrer' }}
+    </button>
+  </div>
+</form>

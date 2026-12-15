@@ -1,0 +1,46 @@
+@if (activities().length) {
+  <table class="qb-history">
+    <caption class="qb-visually-hidden">
+      Vos dernières actions, de la plus récente à la plus ancienne
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Date</th>
+        <th scope="col">Action</th>
+        <th scope="col">Adresse IP</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (activity of activities(); track $index) {
+        <tr>
+          <td>{{ activity.horodatage | date: 'dd/MM/yyyy HH:mm' }}</td>
+          <td>
+            <span class="qb-history__action">
+              <qb-icon [name]="labels[activity.type].icon" [size]="18" />
+              {{ labels[activity.type].label }}
+            </span>
+          </td>
+          <td class="qb-mono">{{ activity.adresseIp ?? '—' }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+} @else if (!loading() && !failed()) {
+  <p class="qb-caption">Aucune activité enregistrée pour le moment.</p>
+}
+
+@if (failed()) {
+  <p class="qb-alert qb-alert--error" role="alert">
+    <qb-icon name="error" [size]="20" />Impossible de charger l'historique.
+  </p>
+}
+
+@if (loading()) {
+  <p class="qb-caption" role="status">Chargement de l'historique…</p>
+} @else if (hasMore() || failed()) {
+  <div class="qb-form__actions">
+    <button qb-button variant="secondary" type="button" (click)="loadMore()">
+      {{ failed() ? 'Réessayer' : 'Afficher plus' }}
+    </button>
+  </div>
+}

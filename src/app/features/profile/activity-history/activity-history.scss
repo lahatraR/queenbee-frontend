@@ -1,0 +1,31 @@
+:host {
+  display: grid;
+  gap: var(--qb-space-4);
+}
+
+p {
+  margin: 0;
+}
+
+.qb-history {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    padding: var(--qb-space-2) var(--qb-space-3);
+    font: var(--qb-text-caption);
+    color: var(--qb-ardoise);
+    text-align: left;
+  }
+
+  td {
+    padding: var(--qb-space-3);
+    border-top: 1px solid var(--qb-sable);
+  }
+}
+
+.qb-history__action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--qb-space-2);
+}
