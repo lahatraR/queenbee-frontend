@@ -16,10 +16,16 @@
 
   <div class="qb-sidebar__user">
     @if (user(); as current) {
-      <div>
-        <p class="qb-sidebar__name">{{ current.prenom }} {{ current.nom }}</p>
-        <p class="qb-caption">{{ roleLabel() }}</p>
-      </div>
+      <a
+        class="qb-sidebar__profile"
+        [routerLink]="profilePath"
+        routerLinkActive="is-active"
+        ariaCurrentWhenActive="page"
+      >
+        <span class="qb-visually-hidden">Mon profil : </span>
+        <span class="qb-sidebar__name">{{ current.prenom }} {{ current.nom }}</span>
+        <span class="qb-caption">{{ roleLabel() }}</span>
+      </a>
       <button type="button" class="qb-sidebar__logout" (click)="signOut()">
         <qb-icon name="logout" label="Se déconnecter" />
       </button>

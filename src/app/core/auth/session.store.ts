@@ -24,6 +24,13 @@ export class SessionStore {
     this.current.set({ user, accessToken });
   }
 
+  /** Keeps the sidebar in step after the user edits their own name. */
+  updateUser(changes: Partial<Pick<UserSummary, 'nom' | 'prenom'>>): void {
+    this.current.update((session) =>
+      session ? { ...session, user: { ...session.user, ...changes } } : session,
+    );
+  }
+
   close(): void {
     this.current.set(null);
   }

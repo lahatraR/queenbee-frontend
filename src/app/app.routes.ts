@@ -49,6 +49,12 @@ export const routes: Routes = [
       page('admin/infrastructure', 'Infrastructure & audit'),
       page('admin/alertes-securite', 'Alertes sécurité'),
       {
+        path: 'profil',
+        title: 'Mon profil · QueenBee',
+        canActivate: [roleGuard],
+        loadComponent: () => import('./features/profile/profile').then((m) => m.Profile),
+      },
+      {
         path: 'acces-refuse',
         title: 'Accès refusé · QueenBee',
         loadComponent: statusPage,

@@ -106,6 +106,26 @@ describe('Login', () => {
     expect(alert).toMatch(/Réessayez à partir de \d\d:\d\d/);
   });
 
+  it.each([
+    ['mot-de-passe-modifie', 'Mot de passe modifié'],
+    ['compte-bloque', 'Compte bloqué après 5 essais incorrects'],
+  ])('explains why the user was signed out (?raison=%s)', async (raison, text) => {
+    const fixture = TestBed.createComponent(Login);
+    fixture.componentRef.setInput('raison', raison);
+    await fixture.whenStable();
+
+    const element = fixture.nativeElement as HTMLElement;
+    expect(element.querySelector('[role=status]')?.textContent).toContain(text);
+  });
+
+  it('ignores an unknown sign-out reason', async () => {
+    const fixture = TestBed.createComponent(Login);
+    fixture.componentRef.setInput('raison', '<script>');
+    await fixture.whenStable();
+
+    expect((fixture.nativeElement as HTMLElement).querySelector('[role=status]')).toBeNull();
+  });
+
   it('sends beekeepers to the mobile app and signs them out', async () => {
     const { element, submitPassword, settle } = await render();
     await submitPassword();

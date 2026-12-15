@@ -6,7 +6,7 @@ import { ROLE_LABELS } from '../../auth/role';
 import { AuthService } from '../../auth/auth.service';
 import { SessionStore } from '../../auth/session.store';
 import { NoticeStore } from '../../notices/notice.store';
-import { NAVIGATION } from '../navigation';
+import { NAVIGATION, PROFILE_PATH } from '../navigation';
 import { Icon } from '../../../shared/ui/icon/icon';
 import { Logo } from '../../../shared/ui/logo/logo';
 
@@ -24,6 +24,7 @@ export class Shell {
   protected readonly notices = inject(NoticeStore);
 
   protected readonly user = this.session.user;
+  protected readonly profilePath = PROFILE_PATH;
   protected readonly navItems = computed(() => {
     const role = this.session.role();
     return role ? NAVIGATION[role] : [];

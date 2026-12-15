@@ -9,6 +9,12 @@
       <h1>Connexion</h1>
       <p class="qb-login__intro">Accédez à l'espace de suivi de vos sites.</p>
 
+      @if (signOutReason(); as reason) {
+        <p class="qb-alert qb-alert--info qb-login__reason" role="status">
+          <qb-icon name="info" [size]="20" />{{ reason }}
+        </p>
+      }
+
       <form [formGroup]="form" (ngSubmit)="submitPassword()" novalidate>
         <label class="qb-field">
           <span>Adresse e-mail</span>

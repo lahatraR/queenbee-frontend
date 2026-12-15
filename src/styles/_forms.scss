@@ -1,0 +1,124 @@
+// Form fields, messages and cards shared by every screen.
+
+.qb-field {
+  display: grid;
+  gap: var(--qb-space-1);
+  font-weight: 500;
+
+  input {
+    width: 100%;
+    min-height: var(--qb-control-height);
+    padding: 0 var(--qb-space-3);
+    border: 2px solid var(--qb-sable);
+    border-radius: var(--qb-radius);
+    font: var(--qb-text-body);
+    color: var(--qb-propolis);
+    background: var(--qb-blanc);
+
+    &:focus-visible {
+      border-color: var(--qb-miel);
+    }
+
+    &[aria-invalid='true'] {
+      border-color: var(--qb-critique);
+    }
+  }
+}
+
+.qb-field__password {
+  position: relative;
+
+  input {
+    padding-right: var(--qb-control-height);
+  }
+}
+
+.qb-field__toggle {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: var(--qb-control-height);
+  border: 0;
+  background: transparent;
+  color: var(--qb-ardoise);
+  cursor: pointer;
+}
+
+.qb-field__error {
+  font: var(--qb-text-caption);
+  color: var(--qb-critique);
+}
+
+// An error slot kept in the page for aria-describedby takes no room while empty.
+.qb-field__error:empty {
+  display: none;
+}
+
+.qb-alert {
+  display: flex;
+  gap: var(--qb-space-2);
+  margin: 0;
+  padding: var(--qb-space-3);
+  border-radius: var(--qb-radius-sm);
+  color: var(--qb-propolis);
+
+  qb-icon {
+    flex: none;
+  }
+}
+
+.qb-alert--error {
+  background: color-mix(in srgb, var(--qb-critique) 10%, var(--qb-blanc));
+
+  qb-icon {
+    color: var(--qb-critique);
+  }
+}
+
+.qb-alert--success {
+  background: color-mix(in srgb, var(--qb-ok) 12%, var(--qb-blanc));
+
+  qb-icon {
+    color: var(--qb-canopee);
+  }
+}
+
+.qb-alert--info {
+  background: color-mix(in srgb, var(--qb-info) 10%, var(--qb-blanc));
+
+  qb-icon {
+    color: var(--qb-info);
+  }
+}
+
+.qb-card {
+  padding: var(--qb-space-6);
+  border-radius: var(--qb-radius);
+  background: var(--qb-blanc);
+  box-shadow: var(--qb-shadow-card);
+}
+
+.qb-form {
+  display: grid;
+  gap: var(--qb-space-4);
+}
+
+// Fields side by side on wide screens, stacked on narrow ones.
+.qb-form__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: var(--qb-space-4);
+}
+
+.qb-form__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.qb-note {
+  display: flex;
+  align-items: center;
+  gap: var(--qb-space-1);
+  margin: 0;
+}

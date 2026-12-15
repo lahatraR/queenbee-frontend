@@ -1,0 +1,97 @@
+<header class="qb-profile__header">
+  <h1>Mon profil</h1>
+  <p class="qb-caption">Vos informations, votre sécurité et votre activité récente.</p>
+</header>
+
+@if (profile(); as me) {
+  <div class="qb-profile__grid">
+    <section class="qb-card" aria-labelledby="profile-identity">
+      <h2 id="profile-identity"><qb-icon name="person" />Informations personnelles</h2>
+      <dl class="qb-profile__facts">
+        <div>
+          <dt>Adresse e-mail</dt>
+          <dd>{{ me.email }}</dd>
+        </div>
+        <div>
+          <dt>Rôle</dt>
+          <dd>{{ roleLabel() }}</dd>
+        </div>
+      </dl>
+      <p class="qb-caption qb-note">
+        <qb-icon name="info" [size]="16" />L'e-mail et le rôle sont gérés par un administrateur.
+      </p>
+      <qb-identity-form [profile]="me" (saved)="profile.set($event)" />
+    </section>
+
+    <section class="qb-card" aria-labelledby="profile-security">
+      <h2 id="profile-security"><qb-icon name="lock" />Sécurité</h2>
+      <dl class="qb-profile__facts">
+        <div>
+          <dt>Vérification en deux étapes</dt>
+          <dd>
+            @if (me.mfaActive) {
+              <span class="qb-profile__mfa is-on"
+                ><qb-icon name="check_circle" [size]="18" />Activée</span
+              >
+            } @else {
+              <span class="qb-profile__mfa"><qb-icon name="warning" [size]="18" />Non activée</span>
+            }
+          </dd>
+        </div>
+        <div>
+          <dt>Compte créé le</dt>
+          <dd>{{ me.compteCreeLe | date: 'longDate' }}</dd>
+        </div>
+      </dl>
+      <h3>Changer le mot de passe</h3>
+      <qb-password-form />
+    </section>
+
+    <section class="qb-card" aria-labelledby="profile-sites">
+      <h2 id="profile-sites">
+        <qb-icon name="location_on" />{{
+          coversAllSites() ? 'Sites suivis' : 'Site de rattachement'
+        }}
+      </h2>
+      @if (sites(); as list) {
+        @if (coversAllSites()) {
+          <p class="qb-caption">
+            Votre rôle donne accès à tous les sites actifs ({{ list.length }}).
+          </p>
+        }
+        @if (list.length) {
+          <ul class="qb-profile__sites">
+            @for (site of list; track site.idSite) {
+              <li>
+                <span class="qb-profile__site-name">{{ site.nomSite }}</span>
+                <span class="qb-caption">{{ site.region ?? site.codeSite }}</span>
+              </li>
+            }
+          </ul>
+        } @else {
+          <p class="qb-caption">Aucun site rattaché. Contactez votre administrateur.</p>
+        }
+      } @else {
+        <p class="qb-caption">
+          {{ me.accessibleSiteIds.length }} site(s) accessible(s). Les noms ne sont pas disponibles
+          pour le moment.
+        </p>
+      }
+    </section>
+
+    <section class="qb-card qb-profile__wide" aria-labelledby="profile-history">
+      <h2 id="profile-history"><qb-icon name="history" />Historique d'activité</h2>
+      <qb-activity-history />
+    </section>
+  </div>
+} @else if (loadFailed()) {
+  <div class="qb-alert qb-alert--error" role="alert">
+    <qb-icon name="error" [size]="20" />
+    <p>Impossible de charger votre profil. Vérifiez votre connexion puis réessayez.</p>
+  </div>
+  <button qb-button variant="secondary" type="button" class="qb-profile__retry" (click)="load()">
+    Réessayer
+  </button>
+} @else {
+  <p class="qb-caption" role="status">Chargement de votre profil…</p>
+}

@@ -1,4 +1,4 @@
-import { Component, inject, input, signal, viewChild } from '@angular/core';
+import { Component, computed, inject, input, signal, viewChild } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { toApiError } from '../../../core/api/api-error';
@@ -8,7 +8,7 @@ import { Button } from '../../../shared/ui/button/button';
 import { CodeInput } from '../../../shared/ui/code-input/code-input';
 import { Icon } from '../../../shared/ui/icon/icon';
 import { Logo } from '../../../shared/ui/logo/logo';
-import { MOBILE_ONLY_MESSAGE, loginErrorMessage } from './login-errors';
+import { MOBILE_ONLY_MESSAGE, SIGN_OUT_REASONS, loginErrorMessage } from './login-errors';
 
 /** Two-step sign-in: e-mail and password, then the TOTP code for MFA roles. */
 @Component({
@@ -24,6 +24,13 @@ export class Login {
 
   /** Page to reopen after sign-in, from the ?returnUrl= query parameter. */
   readonly returnUrl = input<string>();
+  /** Why the user was signed out, from the ?raison= query parameter. */
+  readonly raison = input<string>();
+
+  protected readonly signOutReason = computed(() => {
+    const reason = this.raison();
+    return reason ? (SIGN_OUT_REASONS[reason] ?? null) : null;
+  });
 
   protected readonly step = signal<'password' | 'code'>('password');
   protected readonly pending = signal(false);
